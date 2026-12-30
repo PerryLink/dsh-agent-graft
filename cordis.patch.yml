@@ -1,0 +1,4 @@
+plugins:
+  dsh-agent-bridge:
+    autoRegisterDefendScanners: true
+    approvedHookHashes: []
