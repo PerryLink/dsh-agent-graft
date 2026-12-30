@@ -12,7 +12,7 @@ import {
 } from '../src/index.mjs'
 
 async function withTempDir(fn) {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-agent-bridge-v01-'))
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-agent-graft-v01-'))
   try {
     return await fn(dir)
   } finally {

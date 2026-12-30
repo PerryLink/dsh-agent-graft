@@ -1,4 +1,4 @@
-export declare const name: 'dsh-agent-bridge'
+export declare const name: 'dsh-agent-graft'
 export declare const inject: { readonly optional: readonly ['defend'] }
 
 export interface SubagentPreset {

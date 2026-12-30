@@ -1,5 +1,5 @@
 /**
- * @module dsh-agent-bridge/agents/parser
+ * @module dsh-agent-graft/agents/parser
  * Zero-dependency parser for external Subagent definitions:
  * - `.claude/agents/*.md`
  * - `.cursor/agents/*.md`

@@ -1,4 +1,4 @@
-# dsh-agent-bridge
+# dsh-agent-graft
 
 Zero-dependency **Subagent & Lifecycle Hooks bridge** for DeepSeek Harness (DSH). Imports external specialist agent definitions and PreToolUse/PostToolUse hooks from Claude Code, Cursor, Codex, and Trae into DSH with strict supply-chain safety boundaries.
 

@@ -1,5 +1,5 @@
 /**
- * @module dsh-agent-bridge/agents/orchestrator
+ * @module dsh-agent-graft/agents/orchestrator
  * Exports scanned external Subagent presets (.claude/.cursor/.codex/.trae) into a unified
  * DSH multi-agent orchestration manifest and A2A v1.0.1 skill descriptors (for dsh-acp-a2a).
  */

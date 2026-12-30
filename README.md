@@ -1,4 +1,4 @@
-# dsh-agent-bridge
+# dsh-agent-graft
 
 零第三方依赖的 DeepSeek Harness（DSH）外部 **Subagent 与 Lifecycle Hooks 桥接插件**，帮助把 Claude Code、Cursor、Codex 与 Trae 的存量专家角色与钩子配置安全迁移到 DSH 生态中。
 
@@ -27,7 +27,7 @@
 
 ```yaml
 plugins:
-  dsh-agent-bridge:
+  dsh-agent-graft:
     autoRegisterDefendScanners: true
     approvedHookHashes: []
 ```

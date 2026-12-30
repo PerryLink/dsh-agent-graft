@@ -49,7 +49,7 @@ test('L1 rules writer preserves deny > ask > allow order, supports dry-run, back
     assert.ok(second.backupPath?.endsWith('.bak'))
     const updated = await readFile(rulesPath, 'utf8')
     assert.match(updated, /# User custom rule/)
-    assert.equal(updated.split('# >>> dsh-agent-bridge:L1:start >>>').length, 2)
+    assert.equal(updated.split('# >>> dsh-agent-graft:L1:start >>>').length, 2)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

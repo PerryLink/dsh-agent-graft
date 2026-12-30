@@ -1,4 +1,4 @@
 plugins:
-  dsh-agent-bridge:
+  dsh-agent-graft:
     autoRegisterDefendScanners: true
     approvedHookHashes: []

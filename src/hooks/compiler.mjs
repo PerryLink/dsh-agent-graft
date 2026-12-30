@@ -1,5 +1,5 @@
 /**
- * @module dsh-agent-bridge/hooks/compiler
+ * @module dsh-agent-graft/hooks/compiler
  * Three-tier security compiler for Claude Code `.claude/settings.json` hooks
  * and Cursor `.cursor/hooks.json`:
  * - L1 (`declarative-rule`): tool/path/command rules delegated to `dsh-permission-rules`
@@ -92,7 +92,7 @@ export function compileExternalHooks(rawHooks, options = {}) {
         regex = null
       }
       if (regex) {
-        const scannerId = `agent-bridge:${hook.id}`
+        const scannerId = `agent-graft:${hook.id}`
         const reason = hook.reason || `Blocked by imported hook (${hook.event}/${hook.matcher})`
         defendScanners.push({
           tier: 'L2-defend-scanner',

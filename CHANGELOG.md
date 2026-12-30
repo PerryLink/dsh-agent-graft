@@ -2,10 +2,11 @@
 
 ## 0.2.0 (2026-12-31)
 
+- Renamed package and repository from `dsh-agent-bridge` to `dsh-agent-graft` to avoid a name collision with an unrelated third-party npm package.
 - Added `src/hooks/rules-writer.mjs` (`serializeDeclarativeRulesYaml`, `writeDeclarativeRulesFile`) to write compiled L1 declarative hooks back into `.dsh/rules.yaml` with `deny > ask > allow` precedence, dry-run preview, `.bak` backup, and idempotent managed markers.
 - Added `src/hooks/sandbox-runner.mjs` (`buildScrubbedEnv`, `runApprovedQuarantinedHook`) to execute explicitly SHA-256-approved and user-confirmed L3 shell hooks in an environment-scrubbed, TOCTOU-verified, timeout-bounded sandbox.
 - Added `src/agents/orchestrator.mjs` (`exportOrchestrationManifest`) to export unified DSH multi-agent orchestration manifests and A2A v1.0.1 skill descriptors compatible with `dsh-acp-a2a`.
 
 ## 0.1.0 (2026-12-31)
 
-- Initial release of `dsh-agent-bridge` (Subagent preset scanner for `.claude`/`.cursor`/`.codex`/`.trae` + 3-tier L1/L2/L3 Hook compiler).
+ - Initial release of `dsh-agent-graft` (Subagent preset scanner for `.claude`/`.cursor`/`.codex`/`.trae` + 3-tier L1/L2/L3 Hook compiler).

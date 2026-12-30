@@ -1,5 +1,5 @@
 /**
- * @module dsh-agent-bridge/hooks/sandbox-runner
+ * @module dsh-agent-graft/hooks/sandbox-runner
  * Controlled sandbox executor for explicitly SHA-256-approved L3 quarantined hooks.
  * Enforces:
  * 1. Explicit user confirmation (`confirmed: true`) + SHA-256 allowlist membership

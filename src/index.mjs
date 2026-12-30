@@ -1,5 +1,5 @@
 /**
- * @module dsh-agent-bridge
+ * @module dsh-agent-graft
  * Cordis plugin entry point bridging external Subagents (.claude/.cursor/.codex/.trae)
  * and PreToolUse/PostToolUse Hooks onto DSH subagent presets, dsh-permission-rules, and ctx.defend.
  */
@@ -25,7 +25,7 @@ import {
   runApprovedQuarantinedHook,
 } from './hooks/sandbox-runner.mjs'
 
-export const name = 'dsh-agent-bridge'
+export const name = 'dsh-agent-graft'
 export const inject = { optional: ['defend'] }
 
 /**
@@ -130,7 +130,7 @@ export function apply(ctx, config = {}) {
   }
 
   if (typeof ctx?.effect === 'function') {
-    ctx.effect(() => () => service.dispose(), 'dsh-agent-bridge: scanners')
+    ctx.effect(() => () => service.dispose(), 'dsh-agent-graft: scanners')
   }
 
   return service
