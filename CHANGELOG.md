@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-31)
+
+- Add npm Trusted Publishing (OIDC) publish workflow; publish from GitHub Actions with provenance.
+
 ## 0.2.0 (2026-12-31)
 
 - Renamed package and repository from `dsh-agent-bridge` to `dsh-agent-graft` to avoid a name collision with an unrelated third-party npm package.
