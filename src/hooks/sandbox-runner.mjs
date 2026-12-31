@@ -114,11 +114,15 @@ export async function runApprovedQuarantinedHook(quarantinedEntry, options) {
 
     const appendBounded = (current, chunk) => {
       const text = chunk.toString('utf8')
-      if (Buffer.byteLength(current + text, 'utf8') <= maxOutputBytes) {
+      const currentBytes = Buffer.byteLength(current, 'utf8')
+      const chunkBytes = Buffer.byteLength(text, 'utf8')
+      if (currentBytes + chunkBytes <= maxOutputBytes) {
         return current + text
       }
       truncated = true
-      return current + text.slice(0, Math.max(0, maxOutputBytes - current.length))
+      const remaining = Math.max(0, maxOutputBytes - currentBytes)
+      if (remaining === 0) return current
+      return current + Buffer.from(text, 'utf8').subarray(0, remaining).toString('utf8')
     }
 
     child.stdout?.on('data', (c) => {
@@ -128,13 +132,34 @@ export async function runApprovedQuarantinedHook(quarantinedEntry, options) {
       stderr = appendBounded(stderr, c)
     })
 
-    const timer = setTimeout(() => {
-      timedOut = true
+    const killTree = () => {
+      if (process.platform === 'win32' && typeof child.pid === 'number') {
+        try {
+          const killer = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], {
+            windowsHide: true,
+            stdio: 'ignore',
+          })
+          killer.on('error', () => {
+            try { child.kill('SIGKILL') } catch { /* ignore */ }
+          })
+          return
+        } catch {
+          // fallback below
+        }
+      }
       try {
         child.kill('SIGTERM')
+        setTimeout(() => {
+          try { child.kill('SIGKILL') } catch { /* ignore */ }
+        }, 250).unref?.()
       } catch {
         // ignore
       }
+    }
+
+    const timer = setTimeout(() => {
+      timedOut = true
+      killTree()
     }, timeoutMs)
 
     child.on('close', (code, signal) => {

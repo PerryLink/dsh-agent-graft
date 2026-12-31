@@ -26,7 +26,7 @@ import {
 } from './hooks/sandbox-runner.mjs'
 
 export const name = 'dsh-agent-graft'
-export const inject = { optional: ['defend'] }
+export const inject = { optional: ['defend', 'tools'] }
 
 /**
  * Cordis plugin entry point.
@@ -42,6 +42,7 @@ export const inject = { optional: ['defend'] }
 export function apply(ctx, config = {}) {
   const approvedHashes = new Set(Array.isArray(config.approvedHookHashes) ? config.approvedHookHashes : [])
   let presets = []
+  let lastHookPayloads = Array.isArray(config.rawHookPayloads) ? [...config.rawHookPayloads] : []
   let compiledHooks = { declarativeRules: [], defendScanners: [], quarantined: [] }
   let activeScannerMount = { mountedCount: 0, dispose: () => {} }
 
@@ -50,10 +51,11 @@ export function apply(ctx, config = {}) {
     return ctx?.defend
   }
 
-  function compileAndMountHooks(payloads = config.rawHookPayloads ?? []) {
+  function compileAndMountHooks(payloads = lastHookPayloads) {
+    lastHookPayloads = Array.isArray(payloads) ? [...payloads] : []
     activeScannerMount.dispose()
     const rawHooks = []
-    for (const item of payloads) {
+    for (const item of lastHookPayloads) {
       rawHooks.push(...extractRawHooks(item.payload, item.sourceKind || 'claude-settings'))
     }
     compiledHooks = compileExternalHooks(rawHooks, {
@@ -99,7 +101,7 @@ export function apply(ctx, config = {}) {
     },
     approveHookHash(sha256) {
       approvedHashes.add(String(sha256))
-      return compileAndMountHooks(config.rawHookPayloads ?? [])
+      return compileAndMountHooks(lastHookPayloads)
     },
     writeDeclarativeRules(opts) {
       return writeDeclarativeRulesFile({
@@ -129,8 +131,48 @@ export function apply(ctx, config = {}) {
     },
   }
 
+  if (typeof ctx?.provide === 'function') {
+    try {
+      ctx.provide('agentGraft', service)
+    } catch {
+      // Service may already be provided in nested test contexts
+    }
+  }
+
+  const toolsRegistry = typeof ctx?.get === 'function' ? ctx.get('tools') : ctx?.tools
+  const toolDisposers = []
+  if (toolsRegistry && typeof toolsRegistry.register === 'function') {
+    const readOnlyTools = [
+      {
+        name: 'agent_graft_list_presets',
+        description: 'List discovered external subagent presets (.claude/.cursor/.codex/.trae).',
+        parameters: {},
+        isConcurrencySafe: () => true,
+        async execute() {
+          return JSON.stringify({ presets: service.listPresets() })
+        },
+      },
+      {
+        name: 'agent_graft_list_hooks',
+        description: 'List compiled external hooks (declarative rules, defend scanners, and quarantined L3 hooks).',
+        parameters: {},
+        isConcurrencySafe: () => true,
+        async execute() {
+          return JSON.stringify(service.listCompiledHooks())
+        },
+      },
+    ]
+    for (const tool of readOnlyTools) {
+      const d = toolsRegistry.register(tool)
+      if (typeof d === 'function') toolDisposers.push(d)
+    }
+  }
+
   if (typeof ctx?.effect === 'function') {
-    ctx.effect(() => () => service.dispose(), 'dsh-agent-graft: scanners')
+    ctx.effect(() => () => {
+      for (let i = toolDisposers.length - 1; i >= 0; i -= 1) toolDisposers[i]()
+      service.dispose()
+    }, 'dsh-agent-graft: scanners')
   }
 
   return service
