@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-31)
+
+- Expose the `agentGraft` service, register read-only preset/hook tools, and preserve dynamic hook payloads across `approveHookHash`.
+- Write declarative rules atomically without duplicate top-level `rules:` keys; terminate full process trees on timeout and bound output by UTF-8 bytes.
+- Standardize 11-language READMEs, add dual-theme SVGs, and add the README sync gate.
+
 ## 0.2.1 (2026-12-31)
 
 - Add npm Trusted Publishing (OIDC) publish workflow; publish from GitHub Actions with provenance.
