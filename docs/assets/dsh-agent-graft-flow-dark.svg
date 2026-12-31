@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="dsh-agent-graft subagent and three-tier hooks compilation flow">
+  <defs>
+    <marker id="ag-arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="ag-arrow-g-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+  <rect width="960" height="320" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">dsh-agent-graft — Subagent Presets &amp; 3-Tier Hooks Compiler</text>
+
+  <!-- Box 1: External Agents & Hooks -->
+  <rect x="24" y="64" width="204" height="196" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="24" y="64" width="204" height="32" rx="10" fill="#0c4a6e"/>
+  <text x="126" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">1. External Sources</text>
+  <text x="40" y="120" font-family="ui-monospace, monospace" font-size="11.5" fill="#e2e8f0">.claude/agents/*.md</text>
+  <text x="40" y="142" font-family="ui-monospace, monospace" font-size="11.5" fill="#e2e8f0">.cursor/agents/*.md</text>
+  <text x="40" y="164" font-family="ui-monospace, monospace" font-size="11.5" fill="#e2e8f0">.codex/agents/*.toml</text>
+  <text x="40" y="186" font-family="ui-monospace, monospace" font-size="11.5" fill="#e2e8f0">.trae/agents/*</text>
+  <text x="40" y="216" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">PreToolUse / PostToolUse</text>
+  <text x="40" y="234" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Read-only discovery</text>
+
+  <line x1="228" y1="162" x2="262" y2="162" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag-arrow-d)"/>
+
+  <!-- Box 2: 3-Tier Security Compiler -->
+  <rect x="266" y="64" width="246" height="196" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="266" y="64" width="246" height="32" rx="10" fill="#78350f"/>
+  <text x="389" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fde68a">2. 3-Tier Hook Security Matrix</text>
+  <text x="282" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#5eead4">L1 Declarative Rule</text>
+  <text x="282" y="138" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">allow/ask/deny → .dsh/rules.yaml</text>
+  <text x="282" y="166" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#7dd3fc">L2 DefendScanner</text>
+  <text x="282" y="184" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Sync regex/keyword → 6 DSH hooks</text>
+  <text x="282" y="212" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fca5a5">L3 Quarantined Exec</text>
+  <text x="282" y="230" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Disabled by default · sha256: allowlist</text>
+  <text x="282" y="248" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Process-tree kill on timeout</text>
+
+  <line x1="512" y1="162" x2="546" y2="162" stroke="#2dd4bf" stroke-width="2" marker-end="url(#ag-arrow-g-d)"/>
+
+  <!-- Box 3: DSH Runtime Integration -->
+  <rect x="550" y="64" width="204" height="196" rx="10" fill="#1e293b" stroke="#14b8a6" stroke-width="1.8"/>
+  <rect x="550" y="64" width="204" height="32" rx="10" fill="#134e4a"/>
+  <text x="652" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#5eead4">3. DSH Native Targets</text>
+  <text x="566" y="122" font-family="ui-monospace, monospace" font-size="11.5" fill="#f1f5f9">DshSubagentPreset</text>
+  <text x="566" y="140" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Native tool mapping</text>
+  <text x="566" y="168" font-family="ui-monospace, monospace" font-size="11.5" fill="#f1f5f9">dsh-permission-rules</text>
+  <text x="566" y="186" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Atomic YAML write</text>
+  <text x="566" y="214" font-family="ui-monospace, monospace" font-size="11.5" fill="#f1f5f9">dsh-defend</text>
+  <text x="566" y="232" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">LIFO scanner dispose</text>
+
+  <line x1="754" y1="162" x2="788" y2="162" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag-arrow-d)"/>
+
+  <!-- Box 4: Service & Tools -->
+  <rect x="792" y="64" width="144" height="196" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="792" y="64" width="144" height="32" rx="10" fill="#4c1d95"/>
+  <text x="864" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ddd6fe">4. Read-Only API</text>
+  <text x="804" y="124" font-family="ui-monospace, monospace" font-size="11" fill="#f1f5f9">ctx.agentGraft</text>
+  <line x1="804" y1="144" x2="924" y2="144" stroke="#334155" stroke-width="1"/>
+  <text x="804" y="168" font-family="ui-monospace, monospace" font-size="10.5" fill="#e2e8f0">agent_graft_</text>
+  <text x="804" y="184" font-family="ui-monospace, monospace" font-size="10.5" fill="#e2e8f0">list_presets</text>
+  <text x="804" y="214" font-family="ui-monospace, monospace" font-size="10.5" fill="#e2e8f0">agent_graft_</text>
+  <text x="804" y="230" font-family="ui-monospace, monospace" font-size="10.5" fill="#e2e8f0">list_hooks</text>
+
+  <text x="480" y="294" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#94a3b8">Cordis Row: perrylink-agent-graft · Zero Runtime Deps · Capabilities: fs:read, defend:scanner · Apache-2.0</text>
+</svg>
