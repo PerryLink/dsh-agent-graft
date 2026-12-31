@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-graft",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency Subagent & Hooks bridge for DeepSeek Harness: imports .claude/agents/*.md, .cursor/agents/*.md, .codex/agents/*.toml, and .trae/agents/* into DSH subagent presets, and compiles Claude/Cursor PreToolUse & PostToolUse hooks into dsh-permission-rules + dsh-defend DefendScanners with SHA-256 quarantine for arbitrary shell/HTTP hooks.",
   "license": "Apache-2.0",
   "author": "PerryLink",
