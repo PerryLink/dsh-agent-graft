@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent & Hooks Graft",
+    "description": "Zero-dependency Subagent and 3-tier Hooks bridge for DeepSeek Harness: read-only preset import, L1/L2 safe compilation, and SHA-256 quarantine for L3 hooks.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

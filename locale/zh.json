@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "子代理与钩子安全桥接",
+    "description": "零依赖外部 Subagent 与 Hooks 三级安全桥接：只读导入 Claude/Cursor/Codex/Trae 预设，L1/L2 安全编译，L3 外部脚本默认 SHA-256 隔离。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}
