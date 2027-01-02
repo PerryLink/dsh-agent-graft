@@ -50,3 +50,9 @@ dsh plugin --profile <name> add dsh-agent-graft
 | :--- | :--- | :--- |
 | `autoRegisterDefendScanners` | `true` | 当宿主存在 `dsh-defend` 时自动注册 L2 同步 `DefendScanner` |
 | `approvedHookHashes` | `[]` | 显式放行的 L3 外部 Hook `sha256:` 摘要白名单（放行后仍为 `approved-ask-only`） |
+
+## 安全与隐私边界
+
+- **永不默认执行外部脚本**：所有 L3 Shell / HTTP Webhook 默认处于 `quarantined-disabled` 隔离态，只有将确定性 `sha256:` 摘要显式加入 `approvedHookHashes` 后才转为 `approved-ask-only`。
+- **只读发现与进程树回收**：外部 `.claude/`、`.cursor/`、`.codex/`、`.trae/` 目录严格只读；L3 沙箱超时在 Windows 下经 `taskkill /T /F` 回收整棵子进程树并按 UTF-8 字节上限截断输出。
+- **最小权限边界**：仅声明 `fs:read` 与 `defend:scanner`，插件自身零外网请求；所有注册工具与 L2 `DefendScanner` 均在插件卸载时按 LIFO 自动清理。

@@ -50,3 +50,9 @@ Run `agent_graft_list_presets` to inspect imported subagent presets or `agent_gr
 | :--- | :--- | :--- |
 | `autoRegisterDefendScanners` | `true` | Auto-register L2 sync `DefendScanner` hooks when `dsh-defend` is present |
 | `approvedHookHashes` | `[]` | Explicit `sha256:` allowlist for L3 hooks (remains `approved-ask-only`) |
+
+## Security & Privacy Boundaries
+
+- **Never executes external scripts by default**: All L3 shell/HTTP webhooks stay `quarantined-disabled` until their deterministic `sha256:` digest is explicitly added to `approvedHookHashes`, after which they remain `approved-ask-only`.
+- **Read-only discovery & process-tree cleanup**: External `.claude/`, `.cursor/`, `.codex/`, and `.trae/` directories are strictly read-only; L3 timeouts clean up the entire process tree (`taskkill /T /F` on Windows) and enforce strict UTF-8 byte truncation.
+- **Minimal permission footprint**: Declares only `fs:read` and `defend:scanner` with zero outbound network requests; all registered tools and L2 `DefendScanner` hooks dispose cleanly in LIFO order.
