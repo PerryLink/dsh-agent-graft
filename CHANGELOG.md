@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## 0.2.2 (2026-12-31)
 
 - Expose the `agentGraft` service, register read-only preset/hook tools, and preserve dynamic hook payloads across `approveHookHash`.
